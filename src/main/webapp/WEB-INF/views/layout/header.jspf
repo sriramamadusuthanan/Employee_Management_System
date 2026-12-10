@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><c:out value="${pageTitle}"/> · Employee Management</title>
+<link rel="stylesheet" href="${ctx}/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="${ctx}/dashboard">EMS</a>
+  <nav>
+    <a href="${ctx}/dashboard" class="${activeNav == 'dashboard' ? 'active' : ''}">Dashboard</a>
+    <c:if test="${user.manager}">
+      <a href="${ctx}/employees" class="${activeNav == 'employees' ? 'active' : ''}">Employees</a>
+      <a href="${ctx}/departments" class="${activeNav == 'departments' ? 'active' : ''}">Departments</a>
+      <a href="${ctx}/attendance/all" class="${activeNav == 'attendanceAll' ? 'active' : ''}">Attendance Log</a>
+      <a href="${ctx}/leaves/manage" class="${activeNav == 'leavesManage' ? 'active' : ''}">Leave Requests</a>
+    </c:if>
+    <c:if test="${user.linkedToEmployee}">
+      <a href="${ctx}/attendance" class="${activeNav == 'attendance' ? 'active' : ''}">My Attendance</a>
+      <a href="${ctx}/leaves" class="${activeNav == 'leaves' ? 'active' : ''}">My Leaves</a>
+    </c:if>
+    <a href="${ctx}/profile" class="${activeNav == 'profile' ? 'active' : ''}">Profile</a>
+  </nav>
+  <form class="logout" action="${ctx}/logout" method="post">
+    <input type="hidden" name="csrf" value="<c:out value='${sessionScope.csrf}'/>">
+    <span class="who"><c:out value="${user.displayName}"/></span>
+    <button type="submit" class="btn btn-small btn-ghost">Log out</button>
+  </form>
+</header>
+<main class="container">
+<c:if test="${not empty sessionScope.flash}">
+  <div class="alert ${sessionScope.flashType == 'error' ? 'alert-error' : 'alert-success'}"><c:out value="${sessionScope.flash}"/></div>
+  <c:remove var="flash" scope="session"/>
+  <c:remove var="flashType" scope="session"/>
+</c:if>
+<c:if test="${not empty errors}">
+  <div class="alert alert-error">
+    <ul><c:forEach var="err" items="${errors}"><li><c:out value="${err}"/></li></c:forEach></ul>
+  </div>
+</c:if>
